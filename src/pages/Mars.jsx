@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowUpRight, ExternalLink, Github, Orbit, Sparkles } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight, ExternalLink, Code2, Orbit, Sparkles } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
 const APP_URL = 'https://mars-moodbasedanimerecommendersystem.streamlit.app/'
@@ -24,7 +24,7 @@ export default function Mars() {
           <p>What if choosing your next anime started with how you feel, instead of another endless scroll through genres?</p>
           <div className="mars-actions">
             <a className="primary-link" href={APP_URL} target="_blank" rel="noreferrer">Launch the app <ArrowUpRight size={16} /></a>
-            <a className="secondary-link" href="https://github.com/Nitinydv69/mood-anime-recommender-system" target="_blank" rel="noreferrer">View source <Github size={15} /></a>
+            <a className="secondary-link" href="https://github.com/Nitinydv69/mood-anime-recommender-system" target="_blank" rel="noreferrer">View source <Code2 size={15} /></a>
           </div>
         </div>
         <div className="mars-orbit-art" aria-label="Abstract orbital illustration">
