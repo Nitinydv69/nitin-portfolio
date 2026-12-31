@@ -2,6 +2,7 @@
 import { useState } from 'react'
 import Mars from './pages/Mars'
 import Garage from './pages/Garage'
+import Arcade from './pages/Arcade'
 import { BrowserRouter, Routes, Route, NavLink, Link } from 'react-router-dom'
 import {
   ArrowUpRight,
@@ -514,16 +515,7 @@ function App() {
           }
         />
 
-        <Route
-          path="/arcade"
-          element={
-            <RoomPage
-              number="04"
-              title="The Arcade"
-              description="Games, playful experiments, and things built just because they sounded fun."
-            />
-          }
-        />
+        <Route path="/arcade" element={<Arcade />} />
 
         <Route
           path="/unknown"
