@@ -1,6 +1,7 @@
 
 import { useState } from 'react'
 import Mars from './pages/Mars'
+import Garage from './pages/Garage'
 import { BrowserRouter, Routes, Route, NavLink, Link } from 'react-router-dom'
 import {
   ArrowUpRight,
@@ -489,16 +490,7 @@ function App() {
           element={<Mars />}
         />
 
-        <Route
-          path="/garage"
-          element={
-            <RoomPage
-              number="01"
-              title="The Garage"
-              description="Projects, research, experiments, and the problems that made me build them."
-            />
-          }
-        />
+        <Route path="/garage" element={<Garage />} />
 
         <Route
           path="/lab"
