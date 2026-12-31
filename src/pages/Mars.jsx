@@ -27,12 +27,10 @@ export default function Mars() {
             <a className="secondary-link" href="https://github.com/Nitinydv69/mood-anime-recommender-system" target="_blank" rel="noreferrer">View source <Code2 size={15} /></a>
           </div>
         </div>
-        <div className="mars-orbit-art" aria-label="Abstract orbital illustration">
-          <div className="mars-orbit orbit-one" />
-          <div className="mars-orbit orbit-two" />
-          <div className="mars-planet"><span>M</span></div>
-          <i className="mars-moon moon-one" />
-          <i className="mars-moon moon-two" />
+        <div className="mars-orbit-art mars-custom-art" aria-label="MARS anime planet illustration">
+          <div className="mars-art-orbit mars-art-orbit-one" />
+          <div className="mars-art-orbit mars-art-orbit-two" />
+          <img src="/images/mars-anime-planet.svg" alt="Anime-inspired red Mars planet with orbital ring" />
           <span className="mars-coordinate">MOOD → MATCH → DISCOVER</span>
         </div>
       </section>
