@@ -76,11 +76,19 @@ export default function Mars() {
           <div><div className="section-label">04 / TAKE IT FOR A SPIN</div><h2>Try <em>MARS.</em></h2></div>
           <a className="secondary-link" href={APP_URL} target="_blank" rel="noreferrer">Open in a new tab <ExternalLink size={14} /></a>
         </div>
-        <div className="mars-embed-shell">
-          <div className="mars-embed-bar"><span /><span /><span /><small>mars-moodbasedanimerecommendersystem.streamlit.app</small></div>
-          <iframe title="MARS Mood-Based Anime Recommender" src={APP_URL} loading="lazy" allow="clipboard-read; clipboard-write" />
+        <div className="mars-live-launch">
+          <div className="mars-live-planet">
+            <img src="/images/mars-anime-planet.svg" alt="MARS anime planet" />
+          </div>
+          <div className="mars-live-copy">
+            <span className="section-label">THE APP IS READY TO EXPLORE</span>
+            <h3>Your next anime<br /><em>starts with a feeling.</em></h3>
+            <p>Choose a mood, discover recommendations, save favourites, and find your next watch. The interactive app opens in its own tab for the best experience.</p>
+            <a className="primary-link" href={APP_URL} target="_blank" rel="noreferrer">Launch MARS <ArrowUpRight size={16} /></a>
+          </div>
+          <span className="mars-live-url">MARS-MOODBASEDANIMERECOMMENDERSYSTEM.STREAMLIT.APP</span>
         </div>
-        <p className="mars-embed-note">The live Streamlit app is hosted separately and embedded here. If it is waking up after inactivity, give it a moment or open it directly.</p>
+        <p className="mars-embed-note">MARS runs on Streamlit Community Cloud. If the app does not open, its hosting session may need a reboot.</p>
       </section>
 
       <section className="mars-next">
