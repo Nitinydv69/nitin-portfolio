@@ -1,5 +1,6 @@
 
 import { useState } from 'react'
+import Mars from './pages/Mars'
 import { BrowserRouter, Routes, Route, NavLink, Link } from 'react-router-dom'
 import {
   ArrowUpRight,
@@ -482,6 +483,11 @@ function App() {
 
       <Routes>
         <Route path="/" element={<Home />} />
+
+        <Route
+          path="/garage/mars"
+          element={<Mars />}
+        />
 
         <Route
           path="/garage"
