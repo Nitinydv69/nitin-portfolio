@@ -1,4 +1,4 @@
-import { ArrowUpRight, Orbit } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
 export default function Garage() {
@@ -12,7 +12,7 @@ export default function Garage() {
 
       <section className="garage-projects">
         <Link to="/garage/mars" className="garage-project-card">
-          <div className="garage-project-art"><div className="garage-mini-orbit"><Orbit size={42}/></div><span>PROJECT 001 / LIVE</span></div>
+          <div className="garage-project-art"><img className="garage-mars-icon" src="/images/mars-anime-planet.svg" alt="Anime-inspired Mars planet illustration" /><span>PROJECT 001 / LIVE</span></div>
           <div className="garage-project-copy">
             <div className="section-label">RECOMMENDER SYSTEMS · PYTHON · STREAMLIT</div>
             <h2>MARS<span>.</span></h2>
