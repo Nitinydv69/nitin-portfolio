@@ -30,7 +30,7 @@ const projects = [
     number: '005', name: 'Sales Desk', type: 'BUSINESS ANALYTICS / AUTOMATION',
     description: 'A practical workspace for cleaning sales exports, exploring KPIs and trends, and downloading reusable summaries with an audit trail.',
     tags: ['Python', 'Pandas', 'Plotly', 'Streamlit'], status: 'INTERACTIVE APP',
-    href: 'https://github.com/Nitinydv69/sales-dashboard', icon: ChartNoAxesCombined, tone: 'blue',
+    href: 'https://github.com/Nitinydv69/sales-dashboard', demo: 'https://sales-dashboard-ny.streamlit.app/', icon: ChartNoAxesCombined, tone: 'blue',
   },
 ]
 
@@ -72,18 +72,21 @@ export default function Garage() {
         {projects.map((project) => {
           const Icon = project.icon
           return (
-            <a className={`garage-card garage-card-${project.tone}`} href={project.href} target="_blank" rel="noreferrer" key={project.number}>
+            <article className={`garage-card garage-card-${project.tone}`} key={project.number}>
               <div className="garage-card-top">
                 <span className="garage-card-number">PROJECT / {project.number}</span>
                 <span className="garage-card-status">{project.status}</span>
               </div>
               <div className="garage-card-icon"><Icon size={25} strokeWidth={1.5}/></div>
               <div className="section-label">{project.type}</div>
-              <h3>{project.name}<ArrowUpRight size={19}/></h3>
+              <h3>{project.name}</h3>
               <p>{project.description}</p>
               <div className="garage-card-tags">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
-              <div className="garage-card-bottom"><span>Explore repository</span><ArrowUpRight size={16}/></div>
-            </a>
+              <div className="garage-card-bottom">
+                <a href={project.href} target="_blank" rel="noreferrer">View source <ArrowUpRight size={15}/></a>
+                {project.demo && <a href={project.demo} target="_blank" rel="noreferrer">Live demo <ArrowUpRight size={15}/></a>}
+              </div>
+            </article>
           )
         })}
       </section>
