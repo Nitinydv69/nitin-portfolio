@@ -352,7 +352,7 @@ function StoryJourney() {
             <blockquote className="journal-quote friends-final-quote">
               “Nothing you do in life is legendary unless you have your
               friends there to see it.”
-              <cite>— A line I keep coming back to</cite>
+              <cite>— Truer words were never said.</cite>
             </blockquote>
           </JournalEntry>
 
