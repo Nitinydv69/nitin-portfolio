@@ -1241,3 +1241,34 @@ a {
 .contact-socials a{display:flex;align-items:center;gap:9px;padding:13px 17px;border:1px solid var(--line);color:var(--text);font:10px var(--mono);text-decoration:none}
 .contact-socials a:hover{border-color:var(--lime);color:var(--lime)}
 @media(max-width:760px){.contact-section{grid-template-columns:1fr;gap:28px;padding:65px 0}.contact-primary,.contact-secondary{padding:20px}}
+
+
+/* Editorial cover art keeps the story preview intentional until personal photos are added. */
+.journal-preview-visual {
+  display: block;
+  min-height: 490px;
+  padding: 0;
+  overflow: hidden;
+}
+.journal-cover-art {
+  position: relative;
+  min-height: 490px;
+  height: 100%;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 75% 30%, rgba(141,167,255,.22), transparent 38%), radial-gradient(ellipse at 20% 85%, rgba(184,243,107,.13), transparent 42%), linear-gradient(145deg, #18212a, #10151b 72%);
+}
+.cover-index,.cover-foot { position: relative; z-index: 2; color: var(--muted); font: 8px var(--mono); letter-spacing: .12em; }
+.journal-cover-art strong { position: relative; z-index: 2; font-size: clamp(48px,6vw,78px); line-height: .88; letter-spacing: -.085em; }
+.journal-cover-art strong em { color: var(--lime); font-style: normal; }
+.cover-route { position: relative; z-index: 2; display: flex; align-items: center; gap: 13px; color: var(--text); font: 9px var(--mono); letter-spacing: .12em; }
+.cover-route i { width: 58px; height: 1px; background: var(--lime); position: relative; }
+.cover-route i:after { content: ''; position: absolute; right: 0; top: -3px; width: 7px; height: 7px; border-top: 1px solid var(--lime); border-right: 1px solid var(--lime); transform: rotate(45deg); }
+.cover-orbit { position: absolute; width: 340px; height: 170px; border: 1px solid rgba(184,243,107,.22); border-radius: 50%; right: -100px; top: 100px; transform: rotate(-28deg); }
+.cover-orbit-two { width: 420px; height: 220px; right: -130px; top: 75px; border-color: rgba(141,167,255,.2); transform: rotate(24deg); }
+.journal-cover-art:after { content: ''; position: absolute; width: 190px; height: 190px; border-radius: 50%; right: 45px; top: 130px; background: radial-gradient(circle at 35% 35%, rgba(184,243,107,.22), rgba(141,167,255,.08) 45%, transparent 70%); filter: blur(2px); }
+@media(max-width:600px) { .journal-preview-visual,.journal-cover-art { min-height: 360px; } .journal-cover-art { padding: 22px; } }
+@media(prefers-reduced-motion:reduce) { html { scroll-behavior: auto; } }
