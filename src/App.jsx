@@ -35,7 +35,7 @@ function Navigation() {
       <Link to="/" className="brand">NY<span>.</span></Link>
 
       <nav aria-label="Main navigation">
-        {rooms.slice(0, 3).map((room) => (
+        {rooms.map((room) => (
           <NavLink key={room.path} to={room.path}>
             {room.name}
           </NavLink>
@@ -450,15 +450,32 @@ function Home() {
         </div>
       </section>
 
+      <section className="contact-section" id="contact">
+        <div className="contact-heading">
+          <span className="section-label">03 / THE NEXT CONVERSATION</span>
+          <h2>Have something<br /><em>interesting in mind?</em></h2>
+          <p>Questions, collaborations, opportunities, or a particularly good idea? My inbox is open.</p>
+        </div>
+        <div className="contact-details">
+          <a className="contact-primary" href="mailto:nitin.yadav@studenti.unimi.it">
+            <span>BEST WAY TO REACH ME · UNIVERSITY EMAIL</span>
+            <strong>nitin.yadav@studenti.unimi.it</strong>
+            <ArrowUpRight size={21} />
+          </a>
+          <a className="contact-secondary" href="mailto:nitinydv1806@gmail.com">
+            <span>PERSONAL EMAIL</span>
+            <strong>nitinydv1806@gmail.com</strong>
+            <ArrowUpRight size={18} />
+          </a>
+          <div className="contact-socials">
+            <a href="https://www.linkedin.com/in/nitin-yadav-746464218/" target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={15} /></a>
+            <a href="https://github.com/Nitinydv69" target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={15} /></a>
+          </div>
+        </div>
+      </section>
       <footer className="site-footer site-footer-contact">
         <span>NY. — STILL FIGURING IT OUT.</span>
         <span>GURUGRAM, INDIA ↔ MILAN, ITALY</span>
-        <div className="footer-links">
-          <a href="mailto:nitin.yadav@studenti.unimi.it">University email</a>
-          <a href="mailto:nitinydv1806@gmail.com">Personal email</a>
-          <a href="https://www.linkedin.com/in/nitin-yadav-746464218/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
-          <a href="https://github.com/Nitinydv69" target="_blank" rel="noreferrer">GitHub ↗</a>
-        </div>
       </footer>
     </main>
   )
