@@ -389,7 +389,7 @@ function Home() {
       <section className="hero">
         <p className="eyebrow">
           <span className="status-dot" />
-          A LITTLE CORNER OF THE INTERNET — BY NITIN YADAV
+          MY LITTLE CORNER OF THE INTERNET
         </p>
 
         <h1>
