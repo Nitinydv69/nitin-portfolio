@@ -165,11 +165,7 @@ function StoryJourney() {
             </h3>
 
             <div className="journal-entry-grid">
-              <JournalPhoto
-                className="large-photo photo-computer"
-                label="THE FIRST OBSESSION"
-                alt="Placeholder for an early computer photograph"
-              />
+
 
               <div>
                 <p>
@@ -257,11 +253,7 @@ function StoryJourney() {
             </h3>
 
             <div className="journal-entry-grid">
-              <JournalPhoto
-                className="large-photo photo-japan"
-                label="A PLACE I ONCE IMAGINED"
-                alt="Placeholder for a Japan-related photograph"
-              />
+
 
               <div>
                 <p>
