@@ -26,7 +26,7 @@ const rooms = [
   { path: '/lab', name: 'The Lab', detail: 'Useful tools & experiments', icon: FlaskConical },
   { path: '/dimension', name: 'The Dimension', detail: 'Mathematics in motion', icon: Box },
   { path: '/arcade', name: 'The Arcade', detail: 'Games & playful ideas', icon: Gamepad2 },
-  { path: '/unknown', name: 'The Unknown', detail: 'There is more here...', icon: Terminal },
+
 ]
 
 function Navigation() {
@@ -419,7 +419,7 @@ function Home() {
             <h2>Pick a door.</h2>
           </div>
           <span className="section-aside">
-            Five places. More things to discover.
+            Four rooms. More things to discover.
           </span>
         </div>
 
@@ -507,16 +507,7 @@ function App() {
 
         <Route path="/arcade" element={<Arcade />} />
 
-        <Route
-          path="/unknown"
-          element={
-            <RoomPage
-              number="05"
-              title="The Unknown"
-              description="You found a door. Let's see where it goes."
-            />
-          }
-        />
+        <Route path="/unknown" element={<RoomPage number="05" title="The Unknown" description="A hidden room for experiments. More soon." />} />
 
         <Route
           path="*"
