@@ -3,6 +3,8 @@ import { useState } from 'react'
 import Mars from './pages/Mars'
 import Garage from './pages/Garage'
 import Arcade from './pages/Arcade'
+import Lab from './pages/Lab'
+import Dimension from './pages/Dimension'
 import { BrowserRouter, Routes, Route, NavLink, Link } from 'react-router-dom'
 import {
   ArrowUpRight,
@@ -448,9 +450,15 @@ function Home() {
         </div>
       </section>
 
-      <footer className="site-footer">
+      <footer className="site-footer site-footer-contact">
         <span>NY. — STILL FIGURING IT OUT.</span>
-        <span>MADE WITH CURIOSITY, IN MILAN.</span>
+        <span>GURUGRAM, INDIA ↔ MILAN, ITALY</span>
+        <div className="footer-links">
+          <a href="mailto:nitin.yadav@studenti.unimi.it">University email</a>
+          <a href="mailto:nitinydv1806@gmail.com">Personal email</a>
+          <a href="https://www.linkedin.com/in/nitin-yadav-746464218/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+          <a href="https://github.com/Nitinydv69" target="_blank" rel="noreferrer">GitHub ↗</a>
+        </div>
       </footer>
     </main>
   )
@@ -493,27 +501,9 @@ function App() {
 
         <Route path="/garage" element={<Garage />} />
 
-        <Route
-          path="/lab"
-          element={
-            <RoomPage
-              number="02"
-              title="The Lab"
-              description="Small tools, useful calculations, and ideas made interactive."
-            />
-          }
-        />
+        <Route path="/lab" element={<Lab />} />
 
-        <Route
-          path="/dimension"
-          element={
-            <RoomPage
-              number="03"
-              title="The Dimension"
-              description="A playground for mathematics, geometry, vectors, and visual thinking."
-            />
-          }
-        />
+        <Route path="/dimension" element={<Dimension />} />
 
         <Route path="/arcade" element={<Arcade />} />
 
