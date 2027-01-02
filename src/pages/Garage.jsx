@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom'
 const projects = [
   {
     number: '001', name: 'BurnoutSense', type: 'ML ENGINEERING / CLOUD',
-    description: 'A student mental-health risk prediction prototype, built with a Streamlit interface, FastAPI inference service and Google Cloud deployment.',
+    description: 'A student mental-health risk prediction prototype with a Streamlit interface, FastAPI inference service and a documented Cloud Run deployment setup.',
     tags: ['Python', 'Scikit-learn', 'FastAPI', 'GCP'], status: 'MODEL + API',
     href: 'https://github.com/Nitinydv69/burnoutsense', icon: BrainCircuit, tone: 'lime',
   },
