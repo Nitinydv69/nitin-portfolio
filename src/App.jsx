@@ -19,6 +19,8 @@ import {
   MapPin,
   Network,
   Sparkles,
+  Menu,
+  X,
 } from 'lucide-react'
 
 const rooms = [
@@ -30,17 +32,30 @@ const rooms = [
 ]
 
 function Navigation() {
+  const [menuOpen, setMenuOpen] = useState(false)
+
   return (
     <header className="site-nav">
       <Link to="/" className="brand">NY<span>.</span></Link>
 
-      <nav aria-label="Main navigation">
+      <nav id="primary-navigation" className={menuOpen ? 'mobile-open' : ''} aria-label="Main navigation">
         {rooms.map((room) => (
-          <NavLink key={room.path} to={room.path}>
+          <NavLink key={room.path} to={room.path} onClick={() => setMenuOpen(false)}>
             {room.name}
           </NavLink>
         ))}
       </nav>
+
+      <button
+        className="mobile-menu-toggle"
+        type="button"
+        aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+        aria-expanded={menuOpen}
+        aria-controls="primary-navigation"
+        onClick={() => setMenuOpen((open) => !open)}
+      >
+        {menuOpen ? <X size={20} /> : <Menu size={20} />}
+      </button>
 
       <a className="nav-contact" href="mailto:nitin.yadav@studenti.unimi.it">
         Say hello <ArrowUpRight size={15} />
