@@ -347,6 +347,24 @@ a {
   border: 1px solid var(--line);
 }
 
+.milan-photo-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 24px);
+  width: 100%;
+  max-width: 900px;
+  margin: 35px auto;
+  align-items: stretch;
+}
+
+.milan-photo-pair .journal-photo {
+  width: 100%;
+  max-width: none;
+  aspect-ratio: 1 / 1;
+  min-width: 0;
+  margin: 0;
+}
+
 .journal-photo {
   width: min(100%, 520px);
   aspect-ratio: 1 / 1;
@@ -599,7 +617,7 @@ a {
 
 .milan-wide {
   min-height: 0;
-  margin: 35px auto;
+  margin: 0;
 }
 
 .journal-quote {
@@ -1306,6 +1324,13 @@ a {
   color: var(--lime);
   cursor: pointer;
 }
+@media (max-width: 640px) {
+  .milan-photo-pair {
+    grid-template-columns: 1fr;
+    max-width: 520px;
+  }
+}
+
 @media(max-width:600px) {
   .site-nav { position: sticky; }
   .mobile-menu-toggle { display: inline-flex; margin-left: auto; }
