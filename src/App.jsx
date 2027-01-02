@@ -243,8 +243,9 @@ function StoryJourney() {
 
               <JournalPhoto
                 className="large-photo photo-university"
-                label="LEARNING NEVER REALLY STOPS"
-                alt="Placeholder for a university or study photograph"
+                src="/images/story/classroom.webp"
+                label="A struggle I chose myself"
+                alt="University classroom during a lecture"
               />
             </div>
           </JournalEntry>
@@ -297,7 +298,7 @@ function StoryJourney() {
 
             <JournalPhoto
               className="milan-wide photo-milan"
-              src="/images/story/milan-duomo.webp"
+              src="/images/story/duomo.png"
               label="A city that found me"
               alt="Milan Cathedral illuminated at night beside a colourful Christmas tree"
             />
@@ -350,8 +351,9 @@ function StoryJourney() {
 
               <JournalPhoto
                 className="large-photo photo-friends"
-                label="THE MEMORIES THAT STAY"
-                alt="Placeholder for a photograph with friends"
+                src="/images/story/poloroid.webp"
+                label="Cause home will always be the people"
+                alt="Polaroid photograph of friends together"
               />
             </div>
 
