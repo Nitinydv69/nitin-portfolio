@@ -42,7 +42,7 @@ function Navigation() {
         ))}
       </nav>
 
-      <a className="nav-contact" href="mailto:nitinyadv1806@gmail.com">
+      <a className="nav-contact" href="mailto:nitin.yadav@studenti.unimi.it">
         Say hello <ArrowUpRight size={15} />
       </a>
     </header>
