@@ -296,19 +296,20 @@ function StoryJourney() {
               a <em>slight complication.</em>
             </h3>
 
-            <JournalPhoto
-              className="milan-wide photo-milan"
-              src="/images/story/duomo.png"
-              label="A city that found me"
-              alt="Milan Cathedral illuminated at night beside a colourful Christmas tree"
-            />
-
-            <JournalPhoto
-              className="milan-wide photo-milan"
-              src="/images/story/autumn_street.webp"
-              label="Not getting lost anymore"
-              alt="Autumn street in Milan"
-            />
+            <div className="milan-photo-pair">
+              <JournalPhoto
+                className="photo-milan"
+                src="/images/story/duomo.png"
+                label="A city that found me"
+                alt="Milan Cathedral illuminated at night beside a colourful Christmas tree"
+              />
+              <JournalPhoto
+                className="photo-milan"
+                src="/images/story/autumn_street.webp"
+                label="Not getting lost anymore"
+                alt="Autumn street in Milan"
+              />
+            </div>
 
             <p>
               Two days before my flight, I had an accident. My right arm
