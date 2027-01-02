@@ -1,11 +1,13 @@
-import ComingSoon from '../components/ComingSoon'
-
-export default function Dimension() {
-  return (
-    <ComingSoon
-      number="03"
-      title="The Dimension."
-      description="A playground for mathematics, vectors, transformations, and visual thinking."
-    />
-  )
+import { useState } from 'react'
+import { RotateCcw } from 'lucide-react'
+const fmt=n=>Number.isInteger(n)?String(n):n.toFixed(2)
+export default function Dimension(){
+ const [ax,setAx]=useState(3),[ay,setAy]=useState(2),[bx,setBx]=useState(-1),[by,setBy]=useState(3),[scale,setScale]=useState(1)
+ const sx=ax+bx,sy=ay+by,cx=220,cy=190,k=24
+ const vector=(x,y,color,label)=><g><line x1={cx} y1={cy} x2={cx+x*k} y2={cy-y*k} stroke={color} strokeWidth="4" strokeLinecap="round"/><circle cx={cx+x*k} cy={cy-y*k} r="5" fill={color}/><text x={cx+x*k+8} y={cy-y*k-8} fill={color} fontSize="12">{label}</text></g>
+ const reset=()=>{setAx(3);setAy(2);setBx(-1);setBy(3);setScale(1)}
+ return <main className="room-page dimension-page"><header className="tool-header"><p className="eyebrow"><span className="status-dot"/> ROOM 03 / MATHEMATICS IN MOTION</p><h1>The <span>Dimension.</span></h1><p>Move vectors around and see what addition and scalar multiplication actually do.</p></header>
+ <section className="dimension-layout"><div className="dimension-visual"><div className="dimension-visual-meta"><span>R² / VECTOR SPACE</span><span>LIVE EXPLORATION</span></div><svg viewBox="0 0 440 380" role="img" aria-label="Interactive vector addition graph" className="vector-plot">{Array.from({length:17},(_,i)=><line key={'v'+i} x1={20+i*25} y1="15" x2={20+i*25} y2="365" stroke="rgba(255,255,255,.09)"/>)}{Array.from({length:15},(_,i)=><line key={'h'+i} x1="20" y1={15+i*25} x2="420" y2={15+i*25} stroke="rgba(255,255,255,.09)"/>)}<line x1="20" y1={cy} x2="420" y2={cy} stroke="#8995a2"/><line x1={cx} y1="15" x2={cx} y2="365" stroke="#8995a2"/>{vector(ax,ay,'#b8f36b','a')}{vector(sx,sy,'#8da7ff','a + b')}{vector(bx,by,'#79d8bc','b')}{vector(ax*scale,ay*scale,'#f3bf66','λa')}<text x="400" y="207" fill="#929ba5" fontSize="10">x</text><text x="230" y="25" fill="#929ba5" fontSize="10">y</text></svg><div className="dimension-equation">a + b = ({sx}, {sy}) · λa = ({fmt(ax*scale)}, {fmt(ay*scale)})</div></div>
+ <div className="dimension-controls"><div className="section-label">ADJUST THE VECTORS</div>{[['Vector a · x',ax,setAx],['Vector a · y',ay,setAy],['Vector b · x',bx,setBx],['Vector b · y',by,setBy]].map(([label,value,setter])=><label className="dimension-slider" key={label}><span>{label}<strong>{value}</strong></span><input type="range" min="-6" max="6" step="1" value={value} onChange={e=>setter(Number(e.target.value))}/></label>)}<label className="dimension-slider"><span>Scalar multiplier<strong>{scale.toFixed(1)}×</strong></span><input type="range" min="-2" max="2" step=".1" value={scale} onChange={e=>setScale(Number(e.target.value))}/></label><button className="tool-action" onClick={reset}><RotateCcw size={15}/> Reset experiment</button></div></section>
+ <section className="dimension-explain"><span className="section-label">WHAT YOU'RE SEEING</span><p><strong>Vector addition</strong> combines components: add x-values and y-values separately. The blue arrow is the resulting vector from the origin. The amber arrow shows the scaled version of vector a.</p></section></main>
 }
