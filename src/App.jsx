@@ -121,21 +121,14 @@ function StoryJourney() {
         </div>
 
         <div className="journal-preview-visual">
-          <JournalPhoto
-            className="photo-computer"
-            label="01 — WHERE IT STARTED"
-            alt="Placeholder for an early computer or study photograph"
-          />
-          <JournalPhoto
-            className="photo-milan"
-            label="02 — SOMEWHERE NEW"
-            alt="Placeholder for a Milan photograph"
-          />
-          <JournalPhoto
-            className="photo-friends"
-            label="03 — THE PEOPLE"
-            alt="Placeholder for a photograph with friends"
-          />
+          <div className="journal-cover-art" role="img" aria-label="A visual field note tracing a journey from Gurgaon to Milan">
+            <span className="cover-index">PERSONAL ARCHIVE / 001—006</span>
+            <div className="cover-orbit cover-orbit-one" />
+            <div className="cover-orbit cover-orbit-two" />
+            <div className="cover-route"><span>GURGAON</span><i /> <span>MILAN</span></div>
+            <strong>STILL<br /><em>IN MOTION.</em></strong>
+            <span className="cover-foot">A LIFE BUILT FROM QUESTIONS, DETOURS & PEOPLE</span>
+          </div>
 
           <div className="journal-photo-note">
             <span>GURGAON → MILAN</span>
