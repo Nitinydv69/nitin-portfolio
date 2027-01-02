@@ -303,6 +303,13 @@ function StoryJourney() {
               alt="Milan Cathedral illuminated at night beside a colourful Christmas tree"
             />
 
+            <JournalPhoto
+              className="milan-wide photo-milan"
+              src="/images/story/autumn_street.webp"
+              label="Not getting lost anymore"
+              alt="Autumn street in Milan"
+            />
+
             <p>
               Two days before my flight, I had an accident. My right arm
               and leg were badly injured. Then I got on a plane and arrived
