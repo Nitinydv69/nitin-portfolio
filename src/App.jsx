@@ -64,15 +64,12 @@ function Navigation() {
   )
 }
 
-function JournalPhoto({ className = '', label, alt }) {
+function JournalPhoto({ className = '', label, alt, src }) {
   return (
-    <div
-      className={`journal-photo ${className}`}
-      role="img"
-      aria-label={alt || label}
-    >
-      <span>{label}</span>
-    </div>
+    <figure className={`journal-photo ${className}`}>
+      {src ? <img src={src} alt={alt || label || ''} loading="lazy" /> : null}
+      {label ? <figcaption>{label}</figcaption> : null}
+    </figure>
   )
 }
 
@@ -300,8 +297,9 @@ function StoryJourney() {
 
             <JournalPhoto
               className="milan-wide photo-milan"
-              label="45.4642° N — MILANO"
-              alt="Placeholder for a photograph of Milan"
+              src="/images/story/milan-duomo.webp"
+              label="A city that found me"
+              alt="Milan Cathedral illuminated at night beside a colourful Christmas tree"
             />
 
             <p>
