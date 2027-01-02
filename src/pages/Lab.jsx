@@ -1,11 +1,12 @@
-import ComingSoon from '../components/ComingSoon'
-
-export default function Lab() {
-  return (
-    <ComingSoon
-      number="02"
-      title="The Lab."
-      description="Useful tools, scientific calculators, and curious experiments."
-    />
-  )
+import { useMemo, useState } from 'react'
+import { ArrowUpRight, Calculator, Sigma } from 'lucide-react'
+const fmt=n=>Number.isFinite(n)?new Intl.NumberFormat('en-US',{maximumFractionDigits:4}).format(n):'—'
+export default function Lab(){
+ const [tool,setTool]=useState('statistics'),[raw,setRaw]=useState('12, 15, 18, 19, 21, 24, 27, 30'),[a,setA]=useState('125'),[b,setB]=useState('18'),[sd,setSd]=useState('12'),[result,setResult]=useState(null)
+ const stats=useMemo(()=>{const v=raw.split(/[ ,;\\n]+/).map(Number).filter(Number.isFinite).sort((x,y)=>x-y);if(!v.length)return null;const n=v.length,m=v.reduce((s,x)=>s+x,0)/n,med=n%2?v[(n-1)/2]:(v[n/2-1]+v[n/2])/2;return {n,m,med,min:v[0],max:v[n-1],sd:Math.sqrt(v.reduce((s,x)=>s+(x-m)**2,0)/n)}},[raw])
+ const run=()=>{const x=Number(a),y=Number(b);if(tool==='percentage')setResult({value:fmt(x*y/100),detail:y+'% of '+x});if(tool==='change')setResult({value:y===0?'Undefined':fmt((x-y)/Math.abs(y)*100)+'%',detail:'Change from '+y+' to '+x});if(tool==='zscore')setResult({value:Number(sd)===0?'Undefined':fmt((x-y)/Number(sd)),detail:'Standardised distance from the mean'})}
+ return <main className="room-page tool-page"><header className="tool-header"><p className="eyebrow"><span className="status-dot"/> ROOM 02 / THE WORKBENCH</p><h1>The <span>Lab.</span></h1><p>Small analytical tools for quick checks, sanity tests and the occasional statistical rabbit hole.</p></header>
+ <div className="tool-tabs">{[['statistics','Descriptive statistics'],['percentage','Percentage'],['change','Percentage change'],['zscore','Z-score']].map(([id,label])=><button key={id} className={tool===id?'active':''} onClick={()=>{setTool(id);setResult(null)}}>{label}</button>)}</div>
+ {tool==='statistics'?<section className="tool-card"><div className="section-label"><Sigma size={14}/> DESCRIPTIVE STATISTICS</div><h2>Get to know your data.</h2><p>Enter numeric values separated by commas, spaces or new lines. Standard deviation is calculated as a population statistic.</p><label className="tool-label">DATA VALUES<textarea value={raw} onChange={e=>setRaw(e.target.value)} rows={4}/></label>{stats?<div className="stat-grid">{Object.entries({Count:stats.n,Mean:fmt(stats.m),Median:fmt(stats.med),'Std. deviation':fmt(stats.sd),Minimum:fmt(stats.min),Maximum:fmt(stats.max)}).map(([k,v])=><div className="stat-cell" key={k}><span>{k}</span><strong>{v}</strong></div>)}</div>:<p className="tool-error">Enter at least one valid number.</p>}</section>:<section className="tool-card"><div className="section-label"><Calculator size={14}/> QUICK CALCULATOR</div><h2>{tool==='percentage'?'Percentage of a value':tool==='change'?'Percentage change':'Standard score'}</h2><p>{tool==='percentage'?'Calculate a percentage of a number.':tool==='change'?'Compare a new value with an original value.':'Calculate how many standard deviations a value is from the mean.'}</p><div className="tool-input-grid"><label className="tool-label">{tool==='change'?'NEW VALUE':'VALUE'}<input value={a} onChange={e=>setA(e.target.value)}/></label><label className="tool-label">{tool==='change'?'ORIGINAL VALUE':tool==='percentage'?'PERCENT':'MEAN'}<input value={b} onChange={e=>setB(e.target.value)}/></label>{tool==='zscore'&&<label className="tool-label">STANDARD DEVIATION<input value={sd} onChange={e=>setSd(e.target.value)}/></label>}</div><button className="tool-action" onClick={run}>Calculate <ArrowUpRight size={16}/></button>{result&&<div className="tool-result"><span>RESULT</span><strong>{result.value}</strong><small>{result.detail}</small></div>}</section>}
+ <p className="tool-disclaimer">A lightweight learning utility. Check important calculations independently before using them in reports or decisions.</p></main>
 }
